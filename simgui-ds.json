@@ -1,16 +1,13 @@
 {
+  "Keyboard 0 Settings": {"window": {"visible": true}},
+  "System Joysticks": {"window": {"enabled": false}},
   "keyboardJoysticks": [{
-    "axisConfig": [{
-      "decKey": 546,
-      "incKey": 549
-    }, {
+    "axisConfig": [{}, {
       "decKey": 568,
       "incKey": 564
     }, {
-      "decKey": 550,
-      "decayRate": 0,
-      "incKey": 563,
-      "keyRate": 0.01
+      "decKey": 546,
+      "incKey": 549
     }],
     "axisCount": 3,
     "buttonCount": 4,

@@ -23,6 +23,24 @@ public class MyTeleop extends PeriodicOpMode {
   @Override
   public void periodic() {
     /* Called periodically (set time interval) while the robot is enabled. */
-    robot.drivetrain.arcadeDrive(-operator.getLeftY(), operator.getRightX());
+    robot.drivetrain.arcadeDrive(-operator.getLeftY(), -operator.getRightX());
+
+    if (operator.getRightBumperButton()) {
+      // launch
+      robot.intakeLauncher.setThrottle(0.9);
+      robot.feeder.setThrottle(0.75);
+    } else if (operator.getLeftBumperButton()) {
+      // intake
+      robot.intakeLauncher.setThrottle(0.8);
+      robot.feeder.setThrottle(-1.0);
+    } else if (operator.getAButton()) {
+      // outake
+      robot.intakeLauncher.setThrottle(-0.8);
+      robot.feeder.setThrottle(1.0);
+    } else {
+      // stop
+      robot.intakeLauncher.setThrottle(0.0);
+      robot.feeder.setThrottle(0.0);
+    }
   }
 }
