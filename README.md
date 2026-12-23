@@ -1,3 +1,5 @@
+[![CI](https://github.com/wmstanton/Stage1A-Template-CTRE/actions/workflows/main.yml/badge.svg)](https://github.com/wmstanton/Stage1A-Template-CTRE/actions/workflows/main.yml)
+
 # Stage 1: CTRE Template
 
 This repository contains the template code for the **Stage 1** curriculum using **CTRE** (Cross the Road Electronics) components.
