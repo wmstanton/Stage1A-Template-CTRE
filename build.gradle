@@ -1,7 +1,7 @@
 plugins {
     id "java"
     id "application"
-    id "com.diffplug.spotless" version "8.0.0"
+    id "com.diffplug.spotless" version "8.4.0"
     id "org.wpilib.GradleRIO" version "2027.0.0-alpha-8"
 }
 
@@ -107,7 +107,6 @@ tasks.withType(JavaCompile) {
     options.compilerArgs.add '-XDstringConcat=inline'
 }
 
-project.compileJava.dependsOn(spotlessApply)
 spotless {
     java {
         target fileTree('.') {
@@ -118,35 +117,6 @@ spotless {
         googleJavaFormat()
         removeUnusedImports()
         trimTrailingWhitespace()
-        endWithNewline()
-    }
-    groovyGradle {
-        target fileTree('.') {
-            include '**/*.gradle'
-            exclude '**/build/**', '**/build-*/**'
-        }
-        greclipse()
-        leadingTabsToSpaces(4)
-        trimTrailingWhitespace()
-        endWithNewline()
-    }
-    format 'xml', {
-        target fileTree('.') {
-            include '**/*.xml'
-            exclude '**/build/**', '**/build-*/**'
-        }
-        eclipseWtp('xml')
-        trimTrailingWhitespace()
-        leadingTabsToSpaces(2)
-        endWithNewline()
-    }
-    format 'misc', {
-        target fileTree('.') {
-            include '**/*.md', '**/.gitignore'
-            exclude '**/build/**', '**/build-*/**'
-        }
-        trimTrailingWhitespace()
-        leadingTabsToSpaces(2)
         endWithNewline()
     }
 }
